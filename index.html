@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FounderOS - Solo Agency Operating System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-icon">F</div>
+        <span class="logo-text">FounderOS</span>
+      </div>
+
+      <ul class="nav-links">
+        <li class="nav-item active" data-view="dashboard">
+          <a href="#">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            <span class="nav-item-text">Dashboard</span>
+          </a>
+        </li>
+        <li class="nav-item" data-view="tasks">
+          <a href="#">
+            <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+            <span class="nav-item-text">Tasks</span>
+          </a>
+        </li>
+        <li class="nav-item" data-view="focus">
+          <a href="#">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <span class="nav-item-text">Focus Mode</span>
+          </a>
+        </li>
+        <li class="nav-item" data-view="crm">
+          <a href="#">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            <span class="nav-item-text">CRM</span>
+          </a>
+        </li>
+        <li class="nav-item" data-view="history">
+          <a href="#">
+            <svg viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>
+            <span class="nav-item-text">History</span>
+          </a>
+        </li>
+        <li class="nav-item" data-view="settings">
+          <a href="#">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+            <span class="nav-item-text">Settings</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="system-status">
+          <div class="status-indicator"></div>
+          <span>Offline Database</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top header with clock -->
+      <header class="view-header">
+        <div class="view-title">
+          <h1 id="view-title-text">Dashboard</h1>
+          <p id="view-subtitle-text">Welcome back, founder.</p>
+        </div>
+        <div class="clock-widget">
+          <span class="clock-time" id="clock-time">00:00:00</span>
+          <span class="clock-date" id="clock-date">Wednesday, June 10, 2026</span>
+        </div>
+      </header>
+
+      <!-- 1. DASHBOARD VIEW -->
+      <section id="dashboard-view" class="view-section active">
+        <!-- Analytics summary -->
+        <div class="metrics-row" id="dashboard-metrics">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Focus suggestion banner -->
+        <div class="recommendation-banner" id="focus-banner" style="display: none;">
+          <div class="banner-content">
+            <span class="banner-icon">⚡</span>
+            <div>
+              <div class="banner-title">Overloaded with Critical Tasks</div>
+              <div class="banner-desc">You have <span id="high-tasks-count">0</span> incomplete High-priority tasks. Let's start focus mode to knock them out.</div>
+            </div>
+          </div>
+          <button class="banner-action" id="focus-banner-btn">Launch Focus Mode</button>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Left side: Suggested task + Today tasks list -->
+          <div class="dashboard-left">
+            <!-- Smart Next Task Recommendation -->
+            <div class="suggestion-card" id="next-task-card">
+              <div class="suggestion-header">
+                <span>Next Suggested Focus Task</span>
+                <span class="task-tag high" id="suggested-task-priority" style="display: none;">High</span>
+              </div>
+              <div class="suggestion-body">
+                <h3 id="suggested-task-title">No pending tasks found!</h3>
+                <p id="suggested-task-note">Create a task to get started.</p>
+              </div>
+              <div class="suggestion-footer" id="suggested-task-footer" style="display: none;">
+                <span id="suggested-task-meta" class="task-time-meta">Scheduled: Today</span>
+                <button class="btn btn-primary" id="suggested-task-focus-btn">Start Deep Focus</button>
+              </div>
+            </div>
+
+            <!-- Today's view -->
+            <div class="content-card">
+              <div class="card-title">
+                <span>Today's Schedule</span>
+                <span class="task-tag low" id="today-tasks-count-badge">0 tasks</span>
+              </div>
+              <div class="task-list" id="today-tasks-list">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right side: Quick Add Task -->
+          <div class="dashboard-right">
+            <div class="content-card">
+              <div class="card-title">Quick Add Task</div>
+              <form id="quick-add-task-form">
+                <div class="form-group">
+                  <label for="quick-task-title">Task Title *</label>
+                  <input type="text" id="quick-task-title" placeholder="e.g. Write proposal for ACME Corp" required>
+                </div>
+                <div class="form-group">
+                  <label for="quick-task-importance">Importance</label>
+                  <select id="quick-task-importance">
+                    <option value="High">🔴 High (Revenue/Urgent)</option>
+                    <option value="Medium" selected>🟡 Medium (Normal)</option>
+                    <option value="Low">⚪ Low (Optional)</option>
+                  </select>
+                </div>
+                
+                <!-- Time Block Block block -->
+                <div class="input-row">
+                  <div class="form-group">
+                    <label for="quick-task-start">Start Time</label>
+                    <input type="time" id="quick-task-start">
+                  </div>
+                  <div class="form-group">
+                    <label for="quick-task-end">End Time</label>
+                    <input type="time" id="quick-task-end">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="quick-task-note">Optional Notes</label>
+                  <textarea id="quick-task-note" placeholder="Links, instructions, context..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Save Task</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. TASKS VIEW -->
+      <section id="tasks-view" class="view-section">
+        <div class="dashboard-grid">
+          <!-- Left side: Task manager list -->
+          <div class="dashboard-left">
+            <div class="content-card">
+              <div class="filters-row" id="tasks-filter-bar">
+                <button class="filter-btn active" data-filter="all">All Tasks</button>
+                <button class="filter-btn" data-filter="today">Today</button>
+                <button class="filter-btn" data-filter="upcoming">Upcoming</button>
+                <button class="filter-btn" data-filter="overdue">Overdue</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+              </div>
+              <div class="task-list" id="tasks-manager-list">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right side: Full Add Task Form -->
+          <div class="dashboard-right">
+            <div class="content-card">
+              <div class="card-title">Add Structured Task</div>
+              <form id="full-add-task-form">
+                <div class="form-group">
+                  <label for="task-title">Task Title *</label>
+                  <input type="text" id="task-title" placeholder="What needs to be done?" required>
+                </div>
+                <div class="form-group">
+                  <label for="task-importance">Importance</label>
+                  <select id="task-importance">
+                    <option value="High">🔴 High (Revenue/Urgent)</option>
+                    <option value="Medium" selected>🟡 Medium (Normal)</option>
+                    <option value="Low">⚪ Low (Optional)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="task-date">Scheduled Date</label>
+                  <input type="date" id="task-date">
+                </div>
+
+                <div class="input-row">
+                  <div class="form-group">
+                    <label for="task-start">Start Time</label>
+                    <input type="time" id="task-start">
+                  </div>
+                  <div class="form-group">
+                    <label for="task-end">End Time</label>
+                    <input type="time" id="task-end">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="task-note">Task Notes</label>
+                  <textarea id="task-note" placeholder="Write context or links here..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Create Task</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. FOCUS PICK SCREEN VIEW -->
+      <section id="focus-view" class="view-section">
+        <div class="content-card" style="max-width: 600px; margin: 0 auto; width: 100%;">
+          <div class="card-title">Initialize Deep Work Session</div>
+          <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.9rem;">
+            Deep Focus mode disables UI navigation and tracks your time. Select a task and custom duration to lock in.
+          </p>
+
+          <form id="focus-setup-form">
+            <div class="form-group">
+              <label for="focus-task-select">Select Task to Work On</label>
+              <select id="focus-task-select" required>
+                <!-- Filled dynamically with pending tasks -->
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="focus-duration-select">Focus Duration</label>
+              <select id="focus-duration-select">
+                <option value="15">⚡ 15 Minutes (Micro focus)</option>
+                <option value="25" selected>⏱️ 25 Minutes (Standard Pomodoro)</option>
+                <option value="45">🧠 45 Minutes (Deep focus)</option>
+                <option value="60">🎯 60 Minutes (Extreme block)</option>
+                <option value="custom">⚙️ Custom Duration</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="focus-custom-duration-container" style="display: none;">
+              <label for="focus-custom-minutes">Custom Minutes</label>
+              <input type="number" id="focus-custom-minutes" min="1" max="180" value="30">
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 0.85rem; font-size: 1rem;">
+              Enter Focus State
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 4. CRM KANBAN VIEW -->
+      <section id="crm-view" class="view-section">
+        <div class="pipeline-stats" id="crm-pipeline-metrics">
+          <!-- Rendered in UI -->
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+          <h2 style="font-family: var(--font-display); font-size: 1.25rem;">Deal Pipeline</h2>
+          <button class="btn btn-primary" id="add-lead-btn">+ Add Agency Lead</button>
+        </div>
+
+        <div class="crm-board" id="kanban-board">
+          <!-- 6 Columns will be generated dynamically -->
+        </div>
+      </section>
+
+      <!-- 5. HISTORY VIEW -->
+      <section id="history-view" class="view-section">
+        <div class="content-card">
+          <div class="card-title">Permanent Focus Sessions History</div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Task Name</th>
+                  <th>Date & Start</th>
+                  <th>Duration</th>
+                  <th>Reflection</th>
+                  <th>Links</th>
+                </tr>
+              </thead>
+              <tbody id="history-table-body">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. SETTINGS VIEW -->
+      <section id="settings-view" class="view-section">
+        <div class="settings-grid">
+          <!-- Diagnostics & DB control -->
+          <div class="content-card">
+            <div class="card-title">Database & Diagnostics</div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+              Your database runs client-side. Export a JSON backup regularly to store it safely outside the browser.
+            </p>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;" id="db-metrics-settings">
+              <!-- Dynamically populated -->
+            </div>
+
+            <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+              <button class="btn btn-primary" id="export-db-btn" style="flex: 1; justify-content: center;">Export Backup (JSON)</button>
+              <button class="btn btn-secondary" id="trigger-import-btn" style="flex: 1; justify-content: center;">Import Backup (JSON)</button>
+              <input type="file" id="import-db-input" accept=".json" style="display: none;">
+            </div>
+
+            <button class="btn btn-danger" id="nuke-db-btn" style="width: 100%; justify-content: center;">Nuke Database (Factory Reset)</button>
+          </div>
+
+          <!-- Backups List -->
+          <div class="content-card">
+            <div class="card-title">Restore Local Backups</div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+              We automatically save the last 20 snapshots here. In case of browser crash or bad edits, click restore.
+            </p>
+            <div class="backup-list" id="backups-container">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- FULLSCREEN FOCUS VIEW OVERLAY -->
+  <div class="focus-overlay" id="fullscreen-focus-overlay">
+    <div class="focus-task-info">
+      <span class="focus-task-tag" id="focus-overlay-priority">High</span>
+      <h2 class="focus-task-title" id="focus-overlay-title">Task Name</h2>
+    </div>
+
+    <div class="focus-timer-container" id="focus-timer-box">
+      <div class="focus-timer-display" id="focus-overlay-timer">25:00</div>
+    </div>
+
+    <div class="focus-actions">
+      <button class="btn btn-danger" id="focus-stop-btn">Stop Session</button>
+      <button class="btn btn-primary" id="focus-complete-btn" style="background: var(--success);">Complete Task</button>
+    </div>
+  </div>
+
+  <!-- DIALOGS & MODALS -->
+  
+  <!-- 1. Reflection Dialog -->
+  <div class="modal-overlay" id="reflection-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Session Reflection</h3>
+      </div>
+      <form id="reflection-form">
+        <div class="form-group">
+          <label for="reflection-text">What did you accomplish during this session? *</label>
+          <textarea id="reflection-text" placeholder="Explain what got done..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="reflection-link">Link / Deliverable URL (Optional)</label>
+          <input type="url" id="reflection-link" placeholder="https://github.com/... or Figma link">
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Save Session Log</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Lead Dialog -->
+  <div class="modal-overlay" id="lead-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="lead-modal-title">Add New Lead</h3>
+        <button class="btn-icon-only" id="close-lead-modal-btn">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="lead-form">
+        <input type="hidden" id="lead-id">
+        <div class="form-group">
+          <label for="lead-name">Lead Name *</label>
+          <input type="text" id="lead-name" placeholder="John Doe" required>
+        </div>
+        <div class="form-group">
+          <label for="lead-company">Company</label>
+          <input type="text" id="lead-company" placeholder="Acme Corp">
+        </div>
+        <div class="form-group">
+          <label for="lead-phone">Phone / WhatsApp</label>
+          <input type="tel" id="lead-phone" placeholder="e.g. +1234567890">
+        </div>
+        <div class="form-group">
+          <label for="lead-source">Lead Source</label>
+          <input type="text" id="lead-source" placeholder="LinkedIn, Twitter, Referral...">
+        </div>
+        <div class="form-group">
+          <label for="lead-interest">Interest / Project Details</label>
+          <input type="text" id="lead-interest" placeholder="Web Design, App Dev...">
+        </div>
+        <div class="form-group">
+          <label for="lead-notes">Notes</label>
+          <textarea id="lead-notes" placeholder="Current standing, communication notes..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-lead-modal-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-lead-modal-btn">Save Lead</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Deal Info Dialog (Triggered on Converted status) -->
+  <div class="modal-overlay" id="deal-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Close Deal Information</h3>
+      </div>
+      <form id="deal-form">
+        <input type="hidden" id="deal-lead-id">
+        <div class="form-group">
+          <label for="deal-value">Deal Value ($) *</label>
+          <input type="number" id="deal-value" min="0" placeholder="5000" required>
+        </div>
+        <div class="form-group">
+          <label for="deal-service">Service Type *</label>
+          <input type="text" id="deal-service" placeholder="e.g. Custom Web App Development" required>
+        </div>
+        <div class="form-group">
+          <label for="deal-payment">Payment Status</label>
+          <select id="deal-payment">
+            <option value="pending">⏳ Pending Invoice</option>
+            <option value="partial">💳 Partial Payment</option>
+            <option value="paid" selected>✅ Fully Paid</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Confirm Deal & Convert</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="toast-notification" id="toast-notify">
+    <span class="toast-icon">✓</span>
+    <span class="toast-message" id="toast-notify-message">Success!</span>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
